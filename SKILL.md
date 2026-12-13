@@ -1,9 +1,9 @@
 ---
-name: skill-compass
+name: only-one-skill
 description: 根据当前对话、想法与项目进度，从内置的 pstack 和 Matt Pocock skills 推荐下一步，比较适用性、优势和代价。适合“我现在该用哪个技能”“根据进度帮我选”，也能在用户选定后直接按对应方法继续。Use for context-aware skill recommendations or a named bundled workflow.
 ---
 
-# Skill Compass
+# Only One Skill
 
 以本文件所在目录为技能根目录。分析和执行的目标是用户正在做的项目，所有内置资料均相对技能根目录读取。在用户使用的语言中作答。
 

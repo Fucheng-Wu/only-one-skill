@@ -1,6 +1,8 @@
-# Skill Compass
+# Only One Skill
 
-在正在工作的对话里输入 `$skill-compass`。它会根据你已经做的事、正在考虑的方案和下一步的阻碍，从 Lauren Tan 的 pstack 和 Matt Pocock 的 skills 中挑出通常 2～3 个选项。回复「按首选继续」，它就会读取对应的本地指南，接着处理原任务。
+> All You Need Is One Skill.
+
+在当前对话里输入 `$only-one-skill`。它会根据你已经做的事、正在考虑的方案和下一步的阻碍，从 Lauren Tan 的 pstack 和 Matt Pocock 的 skills 中挑出通常 2～3 个选项。回复「按首选继续」，它就会读取对应的本地指南，接着处理原任务。
 
 整套内容随仓库下载。只注册一个技能，挑选和读取内置指南都可以离线完成。
 
@@ -9,29 +11,29 @@
 在要使用的项目目录运行下面的命令，安装到当前项目的 Codex 技能目录。加 `-g` 可改为个人全局安装。
 
 ```sh
-npx skills add Fucheng-Wu/skill-compass --skill skill-compass --agent codex --copy
+npx skills add Fucheng-Wu/only-one-skill --skill only-one-skill --agent codex --copy
 ```
 
-也可以直接 [下载 ZIP](https://github.com/Fucheng-Wu/skill-compass/archive/refs/heads/main.zip)。解压后将包含 `SKILL.md`、`agents/` 和 `references/` 的整个文件夹放到 `~/.agents/skills/skill-compass/`。使用 Git 时可以直接克隆到同一位置。
+也可以直接 [下载 ZIP](https://github.com/Fucheng-Wu/only-one-skill/archive/refs/heads/main.zip)。解压后将包含 `SKILL.md`、`agents/` 和 `references/` 的整个文件夹放到 `~/.agents/skills/only-one-skill/`。使用 Git 时可以直接克隆到同一位置。
 
 ```sh
-git clone https://github.com/Fucheng-Wu/skill-compass.git "$HOME/.agents/skills/skill-compass"
+git clone https://github.com/Fucheng-Wu/only-one-skill.git "$HOME/.agents/skills/only-one-skill"
 ```
 
-以上方式任选一种。回到工作项目，在技能菜单中查找「技能推荐 · Skill Compass」。如果会话还没刷新技能列表，打开新会话。其他能读本地文件的 agent 也可以直接读取根目录的 [SKILL.md](SKILL.md)。
+以上方式任选一种。回到工作项目，在技能菜单中查找「技能推荐 · Only One Skill」。如果会话还没刷新技能列表，打开新会话。其他能读本地文件的 agent 也可以直接读取根目录的 [SKILL.md](SKILL.md)。
 
 ## 一次对话示例
 
-> **你**　重试队列已经写好了。超时测试能通过，但有用户说同一笔订单偶尔扣款两次。我想重写队列。`$skill-compass` 先帮我选，别改代码。
+> **你**　重试队列已经写好了。超时测试能通过，但有用户说同一笔订单偶尔扣款两次。我想重写队列。`$only-one-skill` 先帮我选，别改代码。
 
-> **Skill Compass**　首选 **Matt / diagnosing-bugs**。你验证了超时后会重试，仍要确认一次付款能否产生两笔成功扣款。并发只是待验证的假设。
+> **Only One Skill**　首选 **Matt / diagnosing-bugs**。你验证了超时后会重试，仍要确认一次付款能否产生两笔成功扣款。并发只是待验证的假设。
 >
 > 1. **Matt / diagnosing-bugs**　用脱敏交易时间线区分重复通知和真实重复扣款，再设计隔离复现。代价是需要事件记录，偶发问题可能要反复回放。
 > 2. **pstack / tdd**　如果已有稳定的本地复现，用回归测试固定「同一笔付款最多成功一次」。现在直接写测试可能只覆盖重试次数。
 
 > **你**　按首选继续，只在对话里帮我设计复现步骤。
 
-下一轮会沿用刚才的上下文和限制，读取 [diagnosing-bugs](references/matt/skills/engineering/diagnosing-bugs/GUIDE.md) 并开始设计复现。也可以直接点名，例如「`$skill-compass` 用 pstack 的 how 带我看懂当前项目的取消流程」。
+下一轮会沿用刚才的上下文和限制，读取 [diagnosing-bugs](references/matt/skills/engineering/diagnosing-bugs/GUIDE.md) 并开始设计复现。也可以直接点名，例如「`$only-one-skill` 用 pstack 的 how 带我看懂当前项目的取消流程」。
 
 ## 它能看到什么
 
@@ -54,4 +56,4 @@ git clone https://github.com/Fucheng-Wu/skill-compass.git "$HOME/.agents/skills/
 
 - Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack) · [MIT 许可](references/pstack/LICENSE)
 - Matt Pocock 的 [skills](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills) · [MIT 许可](references/matt/LICENSE)
-- Skill Compass 的入口与索引采用 [MIT 许可](LICENSE)。
+- Only One Skill 的入口与索引采用 [MIT 许可](LICENSE)。

@@ -16,6 +16,13 @@ def check(condition, message):
 def main():
     entries = [path for path in ROOT.rglob("SKILL.md") if path.is_file()]
     check(entries == [ROOT / "SKILL.md"], f"Unexpected skill entries: {entries}")
+    tour = REFS / "learn.md"
+    check(tour.is_file(), "Missing learning guide")
+    for page in (ROOT / "SKILL.md", ROOT / "README.md", tour):
+        for target in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
+            if "://" not in target:
+                check((page.parent / target).is_file(), f"Broken local link: {page} -> {target}")
+
     guides = set(REFS.rglob("GUIDE.md"))
     seen = set()
     for index, counts in [("catalog", {"pstack": 36, "matt": 27}),

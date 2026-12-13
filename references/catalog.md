@@ -38,7 +38,7 @@
 - [Matt / triage](matt/skills/engineering/triage/GUIDE.md)　核查外来 issue 或 PR，分类并产出执行简报
 - [Matt / implement](matt/skills/engineering/implement/GUIDE.md)　按已明确的规格或工单实现，含测试、提交和审查
 - [Matt / implement-spec](matt/skills/engineering/implement-spec/GUIDE.md)　按整组工单的依赖关系调度并行实现，汇集到集成分支
-- [Matt / tdd](matt/skills/engineering/tdd/GUIDE.md)　用公共接口的行为测试驱动开发，逐条红灯、绿灯、重构
+- [Matt / tdd](matt/skills/engineering/tdd/GUIDE.md)　确认公共测试接口，每轮让一个行为从失败到通过，重构留给审查阶段
 
 ## 诊断、审查与验证
 

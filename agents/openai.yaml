@@ -1,4 +1,4 @@
 interface:
-  display_name: "技能推荐 · Skill Compass"
+  display_name: "技能推荐 · Only One Skill"
   short_description: "结合当前想法和项目进度，从 pstack 和 Matt Pocock 中挑选下一步技能"
-  default_prompt: "用 $skill-compass 看看我做到了哪一步，推荐现在最合适的技能，比较优缺点并给出首选。"
+  default_prompt: "用 $only-one-skill 看看我做到了哪一步，推荐现在最合适的技能，比较优缺点并给出首选。"

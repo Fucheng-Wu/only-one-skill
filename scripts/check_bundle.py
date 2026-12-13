@@ -1,4 +1,4 @@
-"""Verify a source checkout or installed Skill Compass package with Python 3."""
+"""Verify a source checkout or installed Only One Skill package with Python 3."""
 
 from collections import Counter
 from pathlib import Path

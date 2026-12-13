@@ -1,2 +1,57 @@
-# skill-compass
-One skill for pstack and Matt Pocock skills. 根据当前任务推荐、比较并按需使用两套技能。
+# Skill Compass
+
+在正在工作的对话里输入 `$skill-compass`。它会根据你已经做的事、正在考虑的方案和下一步的阻碍，从 Lauren Tan 的 pstack 和 Matt Pocock 的 skills 中挑出通常 2～3 个选项。回复「按首选继续」，它就会读取对应的本地指南，接着处理原任务。
+
+整套内容随仓库下载。只注册一个技能，挑选和读取内置指南都可以离线完成。
+
+## 安装
+
+在要使用的项目目录运行下面的命令，安装到当前项目的 Codex 技能目录。加 `-g` 可改为个人全局安装。
+
+```sh
+npx skills add Fucheng-Wu/skill-compass --skill skill-compass --agent codex --copy
+```
+
+也可以直接 [下载 ZIP](https://github.com/Fucheng-Wu/skill-compass/archive/refs/heads/main.zip)。解压后将包含 `SKILL.md`、`agents/` 和 `references/` 的整个文件夹放到 `~/.agents/skills/skill-compass/`。使用 Git 时可以直接克隆到同一位置。
+
+```sh
+git clone https://github.com/Fucheng-Wu/skill-compass.git "$HOME/.agents/skills/skill-compass"
+```
+
+以上方式任选一种。回到工作项目，在技能菜单中查找「技能推荐 · Skill Compass」。如果会话还没刷新技能列表，打开新会话。其他能读本地文件的 agent 也可以直接读取根目录的 [SKILL.md](SKILL.md)。
+
+## 一次对话示例
+
+> **你**　重试队列已经写好了。超时测试能通过，但有用户说同一笔订单偶尔扣款两次。我想重写队列。`$skill-compass` 先帮我选，别改代码。
+
+> **Skill Compass**　首选 **Matt / diagnosing-bugs**。你验证了超时后会重试，仍要确认一次付款能否产生两笔成功扣款。并发只是待验证的假设。
+>
+> 1. **Matt / diagnosing-bugs**　用脱敏交易时间线区分重复通知和真实重复扣款，再设计隔离复现。代价是需要事件记录，偶发问题可能要反复回放。
+> 2. **pstack / tdd**　如果已有稳定的本地复现，用回归测试固定「同一笔付款最多成功一次」。现在直接写测试可能只覆盖重试次数。
+
+> **你**　按首选继续，只在对话里帮我设计复现步骤。
+
+下一轮会沿用刚才的上下文和限制，读取 [diagnosing-bugs](references/matt/skills/engineering/diagnosing-bugs/GUIDE.md) 并开始设计复现。也可以直接点名，例如「`$skill-compass` 用 pstack 的 how 带我看懂当前项目的取消流程」。
+
+## 它能看到什么
+
+当前对话是主要依据。涉及项目时，它会按需查看工作区中的变更、相关提交、计划或测试记录。换到新会话后，只能依据当时可见的资料恢复进度。推荐阶段只读，明确选择或要求直接执行后才进入相应流程。
+
+## 内置内容
+
+| 范围 | 数量 | 何时使用 |
+| --- | ---: | --- |
+| [常用技能](references/catalog.md) | 63 | pstack 的 36 个工作技能，Matt 的 20 个工程技能和 7 个通用技能 |
+| [扩展索引](references/extended.md) | 40 | 24 个工程原则、3 个 Benny 自动化指南、9 个实验技能和 4 个冻结维护的工具 |
+
+两套同名技能按来源区分。比如 pstack 的 `teach` 解释当前代码的运行机制和设计历史，Matt 的 `teach` 用课程和学习记录支持跨会话学习。
+
+仓库打包了说明、引用资料、模板和配套脚本。具体执行仍取决于宿主能力和项目环境。例如 Benny 依赖 Cursor Automations，形式验证需要相应检查器，多模型审查需要可用的模型和委派能力。遇到缺失的依赖，入口会说明可完成的部分和限制。
+
+## 来源与许可
+
+这是独立整合项目。内置内容来自两个固定快照，随本仓库版本更新。原有技能入口在包内命名为 `GUIDE.md`，内部路径相应调整，插件注册信息由顶层入口统一处理。
+
+- Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack) · [MIT 许可](references/pstack/LICENSE)
+- Matt Pocock 的 [skills](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills) · [MIT 许可](references/matt/LICENSE)
+- Skill Compass 的入口与索引采用 [MIT 许可](LICENSE)。

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+references/matt/** linguist-vendored
+references/pstack/** linguist-vendored

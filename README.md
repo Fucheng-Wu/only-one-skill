@@ -76,5 +76,5 @@ git clone https://github.com/Fucheng-Wu/only-one-skill.git "$HOME/.agents/skills
 这是独立整合项目。下面的链接指向两套内置资料各自采用的提交。原有技能入口在包内命名为 `GUIDE.md`，内部路径相应调整，插件注册信息由顶层入口统一处理。
 
 - Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack) · [MIT 许可](references/pstack/LICENSE)
-- Matt Pocock 的 [skills](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills) · [MIT 许可](references/matt/LICENSE)
+- Matt Pocock 的 [skills](https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills) · [MIT 许可](references/matt/LICENSE)
 - Only One Skill 的入口与索引采用 [MIT 许可](LICENSE)。

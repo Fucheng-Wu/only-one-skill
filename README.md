@@ -54,18 +54,26 @@ git clone https://github.com/Fucheng-Wu/only-one-skill.git "$HOME/.agents/skills
 
 ## 内置内容
 
-| 范围 | 数量 | 何时使用 |
+| 范围 | 数量 | 内容 |
 | --- | ---: | --- |
-| [常用技能](references/catalog.md) | 63 | pstack 的 36 个工作技能，Matt 的 20 个工程技能和 7 个通用技能 |
-| [扩展索引](references/extended.md) | 40 | 24 个工程原则、3 个 Benny 自动化指南、9 个实验技能和 4 个冻结维护的工具 |
+| [常用技能](references/catalog.md) | 63 | pstack 的工作技能，Matt 的工程和通用技能 |
+| [扩展索引](references/extended.md) | 40 | 工程原则、Benny 自动化指南、实验技能和冻结维护的工具 |
 
 两套同名技能按来源区分。比如 pstack 的 `teach` 解释当前代码的运行机制和设计历史，Matt 的 `teach` 用课程和学习记录支持跨会话学习。
 
 仓库打包了说明、引用资料、模板和配套脚本。具体执行仍取决于宿主能力和项目环境。例如 Benny 依赖 Cursor Automations，形式验证需要相应检查器，多模型审查需要可用的模型和委派能力。遇到缺失的依赖，入口会说明可完成的部分和限制。
 
+## 跟随上游更新
+
+[同步工作流](https://github.com/Fucheng-Wu/only-one-skill/actions/workflows/sync-upstreams.yml) 每天北京时间 09:23 检查两个上游的 `main`。也可在 Actions 页面选择 **Run workflow** 手动检查。只要打包内容有变化，校验通过后就会创建更新 PR。已有待审的同步 PR 时，先处理该 PR，下一轮再同步后续变更。
+
+同步会保留本项目的单一入口、学习导读及已有分类。新增技能先使用上游描述，按来源进入对应索引。审查时核对变更的指令和脚本，按需补充中文说明、调整分类。上游删除了导读引用的技能或改变了目录结构时，检查会指出需要适配的位置。
+
+合并后，新安装会取得更新。已通过 skills CLI 安装的用户可运行 `npx skills update only-one-skill`，直接克隆的用户在本仓库运行 `git pull --ff-only`。
+
 ## 来源与许可
 
-这是独立整合项目。内置内容来自两个固定快照，随本仓库版本更新。原有技能入口在包内命名为 `GUIDE.md`，内部路径相应调整，插件注册信息由顶层入口统一处理。
+这是独立整合项目。下面的链接指向两套内置资料各自采用的提交。原有技能入口在包内命名为 `GUIDE.md`，内部路径相应调整，插件注册信息由顶层入口统一处理。
 
 - Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack) · [MIT 许可](references/pstack/LICENSE)
 - Matt Pocock 的 [skills](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills) · [MIT 许可](references/matt/LICENSE)

@@ -1,0 +1,75 @@
+name: Sync upstream skills
+
+on:
+  schedule:
+    - cron: "23 1 * * *" # 09:23 Asia/Shanghai
+  workflow_dispatch:
+
+concurrency:
+  group: sync-upstream-skills
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Build and check both snapshots outside the checkout
+        id: bundle
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          python="$RUNNER_TEMP/venv/bin/python"
+          "$python" -m pip install --only-binary=:all: PyYAML==6.0.3
+          python3 scripts/check_bundle.py
+          stage="$RUNNER_TEMP/bundle"
+          report="$RUNNER_TEMP/report.md"
+          "$python" -B scripts/sync_upstreams.py "$stage" | tee "$report"
+
+          # Stage only the managed paths. Keep the project checkout and its scripts untouched.
+          git --work-tree="$stage" add -f -A -- README.md references/catalog.md references/extended.md references/pstack references/matt
+          if git diff --cached --quiet; then
+            echo "Bundled content is up to date." >> "$report"
+          else
+            test "$?" -eq 1
+            git diff --cached --shortstat >> "$report"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open one review PR for changed content
+        if: steps.bundle.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=$(gh pr list --base main --state open --limit 100 --json headRefName,isCrossRepository,url \
+            --jq '.[] | select(.isCrossRepository == false and (.headRefName | startswith("codex/upstreams-"))) | .url')
+          if [[ -n "$pending" ]]; then
+            echo "Waiting for review: $pending" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          branch="codex/upstreams-$(git write-tree)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: sync bundled upstream skills'
+          gh auth setup-git
+          if ! git ls-remote --exit-code origin "refs/heads/$branch"; then
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          git fetch -q origin "$branch"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse 'FETCH_HEAD^{tree}')"
+          gh pr create --base main --head "$branch" --draft \
+            --title '同步 pstack 和 Matt Pocock 技能' \
+            --body-file "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
